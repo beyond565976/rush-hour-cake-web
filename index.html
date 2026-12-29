@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#10384a">
+<title>早高峰蛋糕 · Rush Hour Cake</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;color:#fff8df;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 48% 46%,#5ca6a3,#226075 53%,#0d2b42 96%);overflow:hidden}
+#splash{background:#15485a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#splash i{width:72px;height:48px;border-radius:6px;background:linear-gradient(90deg,#ff99af 40%,#ca3255 40% 60%,#ff99af 60%);border-top:9px solid #fff2da;animation:swing 1s infinite alternate ease-in-out}
+@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+#splash h2{letter-spacing:.2em;margin:22px 0 8px}
+canvas{display:block;touch-action:none;cursor:grab}
+header,nav,footer{position:fixed;z-index:1;pointer-events:none}
+header{top:4.2%;left:3.5%;text-shadow:0 3px 8px #12344866}
+small{display:flex;align-items:center;color:#abe5d7;letter-spacing:.23em;font-size:11px;font-weight:800}
+small b{border-radius:5px;background:#ffcb71;color:#164554;padding:2px 6px;margin-right:10px;letter-spacing:.08em;text-shadow:none}
+h1{margin:5px 0 0;font-size:clamp(22px,3.1vw,50px);letter-spacing:.09em;font-weight:900}
+nav{right:3%;top:4%;display:flex;gap:7px}
+button,section{background:#0e3241df;border:1px solid #bdfdf84a;color:inherit;box-shadow:0 4px 12px #102d4140;border-radius:26px;font:inherit;font-weight:600}
+button{pointer-events:auto;cursor:pointer;min-width:42px;height:42px;font-size:20px;touch-action:manipulation}
+button:last-child{font-size:14px;padding:0 17px}
+.detail header,.detail footer div{display:none}
+button:hover{background:#246679}
+button:active{transform:translateY(2px)}
+footer{bottom:max(3%,env(safe-area-inset-bottom));width:100%;text-align:center;font-size:15px}
+section{display:inline-flex;align-items:center;padding:12px 22px;gap:14px;letter-spacing:.04em}
+section em{font-style:normal;color:#ffce7b}
+section i{width:1px;height:16px;background:#e9fff54f}
+footer div{font-size:12px;letter-spacing:.12em;margin:9px 0 0;color:#c6e6e8}
+@media(max-width:670px),(max-height:530px){header{top:3%}small{font-size:8px}nav{top:3%;gap:4px}button{height:34px;min-width:34px}button:last-child{padding:0 10px;font-size:12px}footer{font-size:12px}section{padding:10px 14px;gap:8px}footer div{font-size:10px}}
+@media(orientation:portrait){footer{bottom:10%}header{top:7%}nav{top:7%}}
+@media(max-height:530px){footer div{display:none}section{padding:7px 12px}}
+</style>
+  <script type="module" crossorigin src="/rush-hour-cake-web/assets/index-8gE_YVSC.js"></script>
+</head>
+<body>
+<div id="splash" role="status"><i></i><h2>早高峰蛋糕</h2>薄荷线正在进站…</div>
+<header><small><b>M 07</b>RUSH HOUR CAKE</small><h1>早高峰蛋糕</h1></header>
+<nav><button aria-label="拉远" id="out">−</button><button aria-label="拉近" id="in">＋</button><button id="reset">↻　重置</button></nav>
+<footer><section><span id="wake"><em>轻点</em>　瞌睡猫</span><i></i><span id="duck"><em>下拖</em>　背包犬</span></section><div>拖空处环绕　·　滚轮或双指缩放</div></footer>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body></html>
